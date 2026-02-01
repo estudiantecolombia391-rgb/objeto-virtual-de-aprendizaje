@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVA - Fundamentos de Programación | Grado 12</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a5490;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .header-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: var(--white);
+            color: var(--dark);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            min-width: 150px;
+        }
+
+        .tab-btn:hover {
+            background: var(--light);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: var(--white);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: var(--accent-color);
+            padding: 2px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.05);
+        }
+
+        .grid-item h4 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Quiz Section */
+        .quiz-question {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .quiz-options li {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: var(--white);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .quiz-options li:hover {
+            border-left: 3px solid var(--primary-color);
+            background: var(--light);
+            transform: translateX(5px);
+        }
+
+        .quiz-options li.correct {
+            background: #d4edda;
+            border-left: 3px solid var(--success-color);
+        }
+
+        .quiz-options li.incorrect {
+            background: #f8d7da;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            background: var(--light);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), #27ae60);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Alert Box */
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            color: #0c5460;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 5px solid var(--success-color);
+            color: #155724;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Interactive Element */
+        .interactive-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .interactive-box input {
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            margin: 0.5rem;
+            font-size: 1rem;
+            width: 200px;
+        }
+
+        .result-box {
+            background: var(--white);
+            color: var(--dark);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">UMB</div>
+                <div class="header-text">
+                    <h1>Universidad Manuela Beltrán</h1>
+                    <p>Maestría en Administración Educativa - Educación Virtual</p>
+                </div>
+            </div>
+            <div>
+                <h2 style="text-align: right;">Fundamentos de Programación</h2>
+                <p style="text-align: right;">Grado 12 Optativo | IED Engativá</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <h3>🎯 Tu Progreso</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%;">0%</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('inicio')">🏠 Inicio</button>
+            <button class="tab-btn" onclick="showTab('contenidos')">📚 Contenidos</button>
+            <button class="tab-btn" onclick="showTab('actividades')">✍️ Actividades</button>
+            <button class="tab-btn" onclick="showTab('practica')">💻 Práctica</button>
+            <button class="tab-btn" onclick="showTab('evaluacion')">📊 Evaluación</button>
+            <button class="tab-btn" onclick="showTab('recursos')">🎁 Recursos</button>
+        </nav>
+
+        <!-- INICIO Section -->
+        <section id="inicio" class="content-section active">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">🚀 Bienvenido al Mundo de la Programación</h2>
+            
+            <div class="alert alert-info">
+                <strong>💡 ¿Sabías qué?</strong> La programación es como aprender un nuevo idioma para comunicarte con las computadoras y crear soluciones tecnológicas increíbles.
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🎯</span> Objetivos de Aprendizaje</h3>
+                <p>Al finalizar este módulo serás capaz de:</p>
+                <ul style="margin-left: 2rem; margin-top: 1rem;">
+                    <li>✅ Comprender los fundamentos del pensamiento computacional</li>
+                    <li>✅ Diseñar algoritmos básicos para resolver problemas</li>
+                    <li>✅ Crear tus primeros programas en Python</li>
+                    <li>✅ Aplicar la lógica de programación a situaciones reales</li>
+                </ul>
+            </div>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>⏱️ Duración</h4>
+                    <p>8-10 horas de trabajo autónomo con acompañamiento docente</p>
+                </div>
+                <div class="grid-item">
+                    <h4>🎓 Créditos</h4>
+                    <p>3 créditos académicos homologables</p>
+                </div>
+                <div class="grid-item">
+                    <h4>📱 Modalidad</h4>
+                    <p>100% Virtual con sesiones sincrónicas semanales</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🌟</span> ¿Por qué aprender a programar?</h3>
+                <div class="grid">
+                    <div>
+                        <h4 style="color: var(--primary-color);">💼 Oportunidades Laborales</h4>
+                        <p>Alta demanda en el mercado laboral con salarios competitivos</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-color);">🧠 Desarrollo Mental</h4>
+                        <p>Mejora el pensamiento lógico y la resolución de problemas</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-color);">🎨 Creatividad</h4>
+                        <p>Crea tus propias aplicaciones, juegos y herramientas</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-color);">🌐 Futuro Digital</h4>
+                        <p>Comprende y participa activamente en la era digital</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showTab('contenidos')">Comenzar el Curso →</button>
+        </section>
+
+        <!-- CONTENIDOS Section -->
+        <section id="contenidos" class="content-section">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">📚 Contenidos del Módulo</h2>
+
+            <div class="card">
+                <h3><span class="icon">🤔</span> Tema 1: ¿Qué es la Programación?</h3>
+                <p><strong>La programación</strong> es el proceso de crear instrucciones que le dicen a una computadora cómo realizar una tarea específica.</p>
+                
+                <div style="background: var(--light); padding: 1rem; border-radius: 5px; margin: 1rem 0;">
+                    <strong>Ejemplo del mundo real:</strong>
+                    <p>Es como escribir una receta de cocina detallada. No puedes decir "haz un sándwich", debes dar pasos específicos:</p>
+                    <ol style="margin-left: 2rem;">
+                        <li>Toma dos rebanadas de pan</li>
+                        <li>Abre el frasco de mayonesa</li>
+                        <li>Unta mayonesa en una rebanada</li>
+                        <li>Coloca queso y jamón</li>
+                        <li>Cubre con la otra rebanada</li>
+                    </ol>
+                </div>
+
+                <button class="btn btn-success" onclick="alert('¡Excelente! Has completado el Tema 1. Continúa con el siguiente tema.')">✓ Marcar como completado</button>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🧩</span> Tema 2: Los 4 Pilares del Pensamiento Computacional</h3>
+                
+                <div class="grid">
+                    <div class="card" style="background: #fff3cd; border-left-color: var(--warning-color);">
+                        <h4>1️⃣ Descomposición</h4>
+                        <p>Dividir un problema grande en partes más pequeñas y manejables.</p>
+                        <p><strong>Ejemplo:</strong> Organizar una fiesta = lista invitados + lugar + comida + decoración</p>
+                    </div>
+                    
+                    <div class="card" style="background: #d1ecf1; border-left-color: #0c5460;">
+                        <h4>2️⃣ Patrones</h4>
+                        <p>Identificar similitudes y repeticiones que nos ayuden a resolver el problema.</p>
+                        <p><strong>Ejemplo:</strong> Si llueve → llevar paraguas (patrón que reconoces)</p>
+                    </div>
+                    
+                    <div class="card" style="background: #d4edda; border-left-color: var(--success-color);">
+                        <h4>3️⃣ Abstracción</h4>
+                        <p>Enfocarse en lo importante e ignorar detalles irrelevantes.</p>
+                        <p><strong>Ejemplo:</strong> Mapa del metro solo muestra líneas y estaciones, no calles exactas</p>
+                    </div>
+                    
+                    <div class="card" style="background: #f8d7da; border-left-color: var(--accent-color);">
+                        <h4>4️⃣ Algoritmos</h4>
+                        <p>Crear pasos ordenados para resolver el problema.</p>
+                        <p><strong>Ejemplo:</strong> Algoritmo para cruzar la calle de forma segura</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📋</span> Tema 3: Algoritmos y Pseudocódigo</h3>
+                <p>Un <strong>algoritmo</strong> es una secuencia finita de pasos bien definidos que resuelven un problema.</p>
+                
+                <div style="margin: 1rem 0;">
+                    <h4>Ejemplo de Pseudocódigo:</h4>
+                    <div class="code-block">ALGORITMO DeterminarParImpar
+INICIO
+    LEER numero
+    SI numero % 2 == 0 ENTONCES
+        ESCRIBIR "El número es PAR"
+    SINO
+        ESCRIBIR "El número es IMPAR"
+    FIN_SI
+FIN</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🐍</span> Tema 4: Tu Primer Programa en Python</h3>
+                <p>Python es un lenguaje de programación fácil de aprender, potente y muy usado en la industria.</p>
+                
+                <h4>¡Hola Mundo! - Tu primer código:</h4>
+                <div class="code-block">print("¡Hola, Mundo!")
+print("Bienvenido a Python")</div>
+
+                <h4>Variables y Tipos de Datos:</h4>
+                <div class="code-block">nombre = "Juan"
+edad = 17
+estatura = 1.75
+es_estudiante = True
+
+print("Hola", nombre)
+print("Tienes", edad, "años")</div>
+
+                <h4>Entrada de Datos:</h4>
+                <div class="code-block">nombre = input("¿Cuál es tu nombre? ")
+edad = int(input("¿Cuántos años tienes? "))
+print("Hola", nombre, "tienes", edad, "años")</div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showTab('actividades')">Ir a Actividades →</button>
+        </section>
+
+        <!-- ACTIVIDADES Section -->
+        <section id="actividades" class="content-section">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">✍️ Actividades de Aprendizaje</h2>
+
+            <div class="card">
+                <h3><span class="icon">📝</span> Actividad 1: Algoritmos Cotidianos</h3>
+                <p><strong>Objetivo:</strong> Identificar y escribir algoritmos de tu vida diaria</p>
+                
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Instrucciones:</strong></p>
+                    <ol style="margin-left: 2rem;">
+                        <li>Piensa en 3 actividades que haces todos los días</li>
+                        <li>Escribe el algoritmo paso a paso para cada una</li>
+                        <li>Usa el formato: INICIO → Pasos numerados → FIN</li>
+                    </ol>
+                    
+                    <p style="margin-top: 1rem;"><strong>Ejemplos de actividades:</strong> Cepillarte los dientes, preparar el desayuno, ir al colegio, usar redes sociales</p>
+                </div>
+
+                <button class="btn btn-success">📤 Subir mi actividad</button>
+                <button class="btn btn-warning" onclick="alert('Ejemplo:\n\nALGORITMO: Cepillarse los dientes\nINICIO\n1. Tomar el cepillo de dientes\n2. Abrir la pasta dental\n3. Aplicar pasta al cepillo\n4. Mojar el cepillo con agua\n5. Cepillar dientes por 2 minutos\n6. Enjuagar la boca\n7. Limpiar el cepillo\nFIN')">Ver Ejemplo</button>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🧠</span> Actividad 2: Pensamiento Computacional</h3>
+                <p><strong>Problema:</strong> Tu familia se va a mudar de casa. Tienes una semana para organizar y empacar tus cosas.</p>
+                
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Aplica los 4 pilares:</strong></p>
+                    <ul style="margin-left: 2rem;">
+                        <li><strong>Descomposición:</strong> ¿En qué tareas puedes dividir el problema?</li>
+                        <li><strong>Patrones:</strong> ¿Qué cosas puedes empacar de manera similar?</li>
+                        <li><strong>Abstracción:</strong> ¿Qué información es importante? (fragilidad, peso, uso frecuente)</li>
+                        <li><strong>Algoritmo:</strong> Escribe los pasos ordenados para empacar todo</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-success">📤 Subir mi solución</button>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📊</span> Actividad 3: Crea un Diagrama de Flujo</h3>
+                <p><strong>Problema:</strong> Determinar si un estudiante aprobó o reprobó una materia (se aprueba con nota ≥ 3.0)</p>
+                
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Símbolos a usar:</strong></p>
+                    <ul style="margin-left: 2rem;">
+                        <li>🔵 Óvalo = Inicio/Fin</li>
+                        <li>📦 Rectángulo = Proceso o acción</li>
+                        <li>💎 Rombo = Decisión (pregunta con Sí/No)</li>
+                        <li>📥 Paralelogramo = Entrada/Salida de datos</li>
+                        <li>➡️ Flechas = Flujo de proceso</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-primary" onclick="window.open('https://app.diagrams.net/', '_blank')">🎨 Crear Diagrama en Draw.io</button>
+                <button class="btn btn-success">📤 Subir mi diagrama</button>
+            </div>
+
+            <button class="btn btn-primary" onclick="showTab('practica')">Ir a Práctica en Python →</button>
+        </section>
+
+        <!-- PRACTICA Section -->
+        <section id="practica" class="content-section">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">💻 Práctica en Python</h2>
+
+            <div class="alert alert-info">
+                <strong>💡 Tip:</strong> Usa <a href="https://replit.com/" target="_blank" style="color: var(--primary-color); font-weight: bold;">Replit.com</a> para programar en línea sin instalar nada en tu computador.
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🎯</span> Ejercicio 1: Programa de Información Personal</h3>
+                
+                <p><strong>Objetivo:</strong> Crear un programa que solicite y muestre información del usuario</p>
+                
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Requisitos del programa:</strong></p>
+                    <ol style="margin-left: 2rem;">
+                        <li>Pedir el nombre del usuario</li>
+                        <li>Pedir su edad</li>
+                        <li>Pedir su materia favorita</li>
+                        <li>Mostrar un mensaje personalizado con toda la información</li>
+                    </ol>
+                </div>
+
+                <h4>💡 Pista - Código de inicio:</h4>
+                <div class="code-block"># Tu primer programa interactivo
+print("=== INFORMACIÓN PERSONAL ===")
+
+# Aquí va tu código
+nombre = input("¿Cuál es tu nombre? ")
+# Completa el resto...</div>
+
+                <button class="btn btn-primary" onclick="window.open('https://replit.com/', '_blank')">🚀 Abrir Replit</button>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🧮</span> Ejercicio 2: Calculadora Simple</h3>
+                
+                <p><strong>Objetivo:</strong> Crear una calculadora que sume dos números</p>
+                
+                <h4>Código de ejemplo:</h4>
+                <div class="code-block">print("=== CALCULADORA DE SUMA ===")
+
+# Pedir números al usuario
+numero1 = float(input("Primer número: "))
+numero2 = float(input("Segundo número: "))
+
+# Realizar el cálculo
+resultado = numero1 + numero2
+
+# Mostrar resultado
+print("La suma es:", resultado)</div>
+
+                <div style="background: #fff3cd; padding: 1rem; border-radius: 5px; margin: 1rem 0; border-left: 5px solid var(--warning-color);">
+                    <strong>🎯 Desafío:</strong> Modifica el programa para que también calcule resta, multiplicación y división.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🏋️</span> Ejercicio 3: Calculadora de IMC</h3>
+                
+                <p><strong>Fórmula:</strong> IMC = peso (kg) / altura² (metros)</p>
+                
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Tu programa debe:</strong></p>
+                    <ol style="margin-left: 2rem;">
+                        <li>Pedir el peso en kilogramos</li>
+                        <li>Pedir la altura en metros</li>
+                        <li>Calcular el IMC usando la fórmula</li>
+                        <li>Mostrar el resultado</li>
+                    </ol>
+                </div>
+
+                <h4>💡 Pista:</h4>
+                <div class="code-block"># Calculadora de IMC
+peso = float(input("Tu peso en kg: "))
+altura = float(input("Tu altura en metros: "))
+
+# Para elevar al cuadrado usa: altura ** 2
+# Completa el resto...</div>
+            </div>
+
+            <div class="interactive-box">
+                <h3>🎮 Simulador Interactivo: Prueba tu Código Aquí</h3>
+                <p>Ingresa dos números para ver cómo funciona una suma en Python:</p>
+                <input type="number" id="num1" placeholder="Primer número">
+                <input type="number" id="num2" placeholder="Segundo número">
+                <br>
+                <button class="btn btn-success" onclick="calcularSuma()">Calcular Suma</button>
+                <div id="resultado" class="result-box hidden"></div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showTab('evaluacion')">Ir a Evaluación →</button>
+        </section>
+
+        <!-- EVALUACION Section -->
+        <section id="evaluacion" class="content-section">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">📊 Evaluación de Conocimientos</h2>
+
+            <div class="alert alert-success">
+                <strong>✅ Instrucciones:</strong> Responde las siguientes preguntas para verificar tu aprendizaje. Recibirás retroalimentación inmediata.
+            </div>
+
+            <div class="quiz-question">
+                <h3>Pregunta 1: ¿Qué es un algoritmo?</h3>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">a) Un tipo de computadora</li>
+                    <li onclick="checkAnswer(this, true)">b) Una secuencia ordenada de pasos para resolver un problema</li>
+                    <li onclick="checkAnswer(this, false)">c) Un lenguaje de programación</li>
+                    <li onclick="checkAnswer(this, false)">d) Una aplicación móvil</li>
+                </ul>
+                <div class="feedback hidden" id="feedback1"></div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Pregunta 2: ¿Cuáles son los 4 pilares del pensamiento computacional?</h3>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">a) HTML, CSS, JavaScript, Python</li>
+                    <li onclick="checkAnswer(this, true)">b) Descomposición, Patrones, Abstracción, Algoritmos</li>
+                    <li onclick="checkAnswer(this, false)">c) Variables, Funciones, Ciclos, Condicionales</li>
+                    <li onclick="checkAnswer(this, false)">d) Windows, Linux, Mac, Android</li>
+                </ul>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Pregunta 3: En Python, ¿qué función usamos para mostrar información en pantalla?</h3>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">a) mostrar()</li>
+                    <li onclick="checkAnswer(this, false)">b) escribir()</li>
+                    <li onclick="checkAnswer(this, true)">c) print()</li>
+                    <li onclick="checkAnswer(this, false)">d) display()</li>
+                </ul>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Pregunta 4: ¿Qué hace este código? <code>edad = int(input("Tu edad: "))</code></h3>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, true)">a) Pide un dato al usuario y lo convierte a número entero</li>
+                    <li onclick="checkAnswer(this, false)">b) Muestra la edad en pantalla</li>
+                    <li onclick="checkAnswer(this, false)">c) Calcula la edad del usuario</li>
+                    <li onclick="checkAnswer(this, false)">d) Genera un error</li>
+                </ul>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Pregunta 5: ¿Cuál es el resultado de <code>10 % 3</code> en Python?</h3>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">a) 3</li>
+                    <li onclick="checkAnswer(this, false)">b) 3.33</li>
+                    <li onclick="checkAnswer(this, true)">c) 1</li>
+                    <li onclick="checkAnswer(this, false)">d) 0</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3><span class="icon">🎯</span> Proyecto Final: Mi Calculadora de Gastos</h3>
+                
+                <p><strong>Descripción:</strong> Crea un programa completo que calcule los gastos mensuales de un estudiante.</p>
+                
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Requisitos del programa:</strong></p>
+                    <ol style="margin-left: 2rem;">
+                        <li>Pedir el nombre del estudiante</li>
+                        <li>Pedir gastos mensuales en:
+                            <ul style="margin-left: 2rem;">
+                                <li>Transporte</li>
+                                <li>Alimentación</li>
+                                <li>Materiales escolares</li>
+                                <li>Entretenimiento</li>
+                            </ul>
+                        </li>
+                        <li>Calcular el gasto total mensual</li>
+                        <li>Calcular el gasto promedio semanal (total / 4)</li>
+                        <li>Mostrar un reporte completo bien organizado</li>
+                    </ol>
+                </div>
+
+                <div class="code-block"># Ejemplo de salida esperada:
+=== CALCULADORA DE GASTOS ===
+Nombre: Juan Pérez
+Gasto total mensual: $450,000
+Gasto promedio semanal: $112,500
+
+Desglose:
+- Transporte: $120,000
+- Alimentación: $200,000
+- Materiales: $50,000
+- Entretenimiento: $80,000</div>
+
+                <button class="btn btn-success">📤 Subir Proyecto Final</button>
+                <button class="btn btn-primary" onclick="window.open('https://replit.com/', '_blank')">💻 Comenzar en Replit</button>
+            </div>
+
+            <div id="quiz-score" class="alert alert-info hidden" style="margin-top: 2rem;">
+                <h3>🎉 Tu Calificación</h3>
+                <p id="score-text"></p>
+            </div>
+        </section>
+
+        <!-- RECURSOS Section -->
+        <section id="recursos" class="content-section">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">🎁 Recursos Adicionales</h2>
+
+            <div class="card">
+                <h3><span class="icon">🎬</span> Videos Educativos</h3>
+                <div class="grid">
+                    <div>
+                        <h4>📺 Introducción a la Programación</h4>
+                        <p>Video explicativo de 10 minutos sobre los conceptos básicos</p>
+                        <button class="btn btn-primary" onclick="alert('Video disponible en el aula virtual')">Ver Video</button>
+                    </div>
+                    <div>
+                        <h4>🐍 Python para Principiantes</h4>
+                        <p>Tutorial paso a paso para empezar con Python</p>
+                        <button class="btn btn-primary" onclick="alert('Video disponible en el aula virtual')">Ver Video</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🛠️</span> Herramientas Recomendadas</h3>
+                <div class="grid">
+                    <div class="card" style="background: #d4edda; border-left-color: var(--success-color);">
+                        <h4>💻 Replit</h4>
+                        <p>Editor de código en línea, no requiere instalación</p>
+                        <button class="btn btn-success" onclick="window.open('https://replit.com/', '_blank')">Ir a Replit</button>
+                    </div>
+                    <div class="card" style="background: #d1ecf1; border-left-color: #0c5460;">
+                        <h4>📊 Draw.io</h4>
+                        <p>Crea diagramas de flujo gratis</p>
+                        <button class="btn btn-primary" onclick="window.open('https://app.diagrams.net/', '_blank')">Ir a Draw.io</button>
+                    </div>
+                    <div class="card" style="background: #fff3cd; border-left-color: var(--warning-color);">
+                        <h4>🎮 Code.org</h4>
+                        <p>Aprende programación jugando</p>
+                        <button class="btn btn-warning" onclick="window.open('https://code.org/', '_blank')">Ir a Code.org</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📚</span> Materiales Descargables</h3>
+                <ul style="margin-left: 2rem;">
+                    <li><a href="#" class="btn btn-primary" style="margin: 0.5rem 0;">📄 Guía de Pseudocódigo (PDF)</a></li>
+                    <li><a href="#" class="btn btn-primary" style="margin: 0.5rem 0;">🖼️ Infografía: 4 Pilares del Pensamiento Computacional</a></li>
+                    <li><a href="#" class="btn btn-primary" style="margin: 0.5rem 0;">🐍 Cheat Sheet de Python para Principiantes</a></li>
+                    <li><a href="#" class="btn btn-primary" style="margin: 0.5rem 0;">📊 Plantilla de Diagramas de Flujo</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📖</span> Glosario de Términos</h3>
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px;">
+                    <p><strong>Algoritmo:</strong> Secuencia ordenada de pasos para resolver un problema</p>
+                    <p><strong>Variable:</strong> Espacio en memoria para almacenar datos</p>
+                    <p><strong>Python:</strong> Lenguaje de programación fácil de aprender</p>
+                    <p><strong>Pseudocódigo:</strong> Descripción de un algoritmo en lenguaje natural</p>
+                    <p><strong>Input:</strong> Entrada de datos (información que recibe el programa)</p>
+                    <p><strong>Output:</strong> Salida de datos (resultados que muestra el programa)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">💬</span> Contacto y Ayuda</h3>
+                <p><strong>Docente:</strong> Ing. Luis Fernando Torres</p>
+                <p><strong>Email:</strong> profesor@iedengativa.edu.co</p>
+                <p><strong>Horario de atención:</strong> Lunes a Viernes 2:00 PM - 4:00 PM</p>
+                <p><strong>Sesiones sincrónicas:</strong> Sábados 9:00 AM - 11:00 AM</p>
+                <button class="btn btn-success">💬 Ir al Foro de Dudas</button>
+                <button class="btn btn-primary">📧 Enviar Email</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Universidad Manuela Beltrán</strong></p>
+        <p>Maestría en Administración Educativa | Módulo: Educación Virtual</p>
+        <p>Grado 12 Optativo - IED Engativá | 2026</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">📚 OVA - Fundamentos de Programación | Versión 1.0</p>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        function showTab(tabName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Update progress
+            updateProgress(tabName);
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Progress Bar
+        let progress = 0;
+        function updateProgress(tabName) {
+            const progressMap = {
+                'inicio': 10,
+                'contenidos': 30,
+                'actividades': 50,
+                'practica': 70,
+                'evaluacion': 90,
+                'recursos': 100
+            };
+            
+            progress = progressMap[tabName] || progress;
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = progress + '%';
+        }
+
+        // Quiz Answer Check
+        let correctAnswers = 0;
+        let totalQuestions = 5;
+
+        function checkAnswer(element, isCorrect) {
+            // Remove previous selections
+            const siblings = element.parentElement.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('correct', 'incorrect');
+            }
+            
+            // Mark answer
+            if (isCorrect) {
+                element.classList.add('correct');
+                correctAnswers++;
+                showFeedback('¡Correcto! ✅', 'success');
+            } else {
+                element.classList.add('incorrect');
+                showFeedback('Incorrecto. Revisa el contenido e intenta de nuevo. ❌', 'error');
+            }
+            
+            // Show score if all answered
+            updateQuizScore();
+        }
+
+        function showFeedback(message, type) {
+            // Simple alert for now
+            setTimeout(() => {
+                if (type === 'success') {
+                    // Green feedback
+                } else {
+                    // Red feedback
+                }
+            }, 100);
+        }
+
+        function updateQuizScore() {
+            const scoreDiv = document.getElementById('quiz-score');
+            const scoreText = document.getElementById('score-text');
+            const percentage = (correctAnswers / totalQuestions) * 100;
+            
+            scoreText.innerHTML = `Has respondido correctamente ${correctAnswers} de ${totalQuestions} preguntas (${percentage.toFixed(0)}%)`;
+            scoreDiv.classList.remove('hidden');
+        }
+
+        // Interactive Calculator
+        function calcularSuma() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                alert('Por favor ingresa números válidos');
+                return;
+            }
+            
+            const resultado = num1 + num2;
+            const resultDiv = document.getElementById('resultado');
+            resultDiv.textContent = `Resultado: ${num1} + ${num2} = ${resultado}`;
+            resultDiv.classList.remove('hidden');
+            
+            // Show code simulation
+            setTimeout(() => {
+                alert(`En Python, esto sería:\n\nnum1 = ${num1}\nnum2 = ${num2}\nresultado = num1 + num2\nprint("Resultado:", resultado)\n\nOutput: ${resultado}`);
+            }, 500);
+        }
+
+        // Initialize progress on load
+        window.onload = function() {
+            updateProgress('inicio');
+        }
+    </script>
+</body>
+</html>
